@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed – GD Subway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Order confirmation page inline styles */
+    body { background: var(--bg); }
+
+    .confirm-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .confirm-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 3rem 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    /* Animated checkmark */
+    .success-icon {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, #48bb78, #38a169);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+      animation: bounceIn 0.6s ease 0.2s both;
+      box-shadow: 0 10px 30px rgba(72,187,120,0.4);
+    }
+
+    @keyframes bounceIn {
+      0%   { transform: scale(0); }
+      60%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .confirm-card h1 {
+      font-size: 1.8rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+    .confirm-card > p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Order ID box */
+    .order-id-box {
+      background: #f0fff4;
+      border: 2px dashed #68d391;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 2rem;
+    }
+    .order-id-box p { font-size: 0.85rem; color: #276749; margin: 0; }
+    .order-id-box strong { font-size: 1.1rem; color: #22543d; display: block; margin-top: 0.25rem; }
+
+    /* Delivery timeline */
+    .delivery-timeline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      gap: 0.5rem;
+    }
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1;
+    }
+    .timeline-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--card-shadow);
+    }
+    .timeline-step.active .timeline-icon {
+      background: var(--gradient);
+      box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+    }
+    .timeline-step span { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+    .timeline-step.active span { color: var(--primary); }
+    .timeline-line { flex: 1; height: 2px; background: var(--border); max-width: 40px; }
+
+    /* Estimated time */
+    .eta-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #fff0eb;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="confirm-page">
+    <div class="confirm-card">
+
+      <!-- Success icon -->
+      <div class="success-icon">✓</div>
+
+      <h1>Order Placed! 🎉</h1>
+      <p>Your order has been successfully placed and is being prepared.</p>
+
+      <!-- Order ID -->
+      <div class="order-id-box">
+        <p>Your Order ID</p>
+        <strong id="orderId">#GDS-2024-001</strong>
+      </div>
+
+      <!-- Delivery timeline -->
+      <div class="delivery-timeline">
+        <div class="timeline-step active">
+          <div class="timeline-icon">✅</div>
+          <span>Confirmed</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-icon">👨‍🍳</div>
+          <span>Preparing</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-icon">🛵</div>
+          <span>On the Way</span>
+        </div>
+        <div class="timeline-line"></div>
+        <div class="timeline-step">
+          <div class="timeline-icon">🏠</div>
+          <span>Delivered</span>
+        </div>
+      </div>
+
+      <!-- ETA -->
+      <div class="eta-box">
+        ⏱️ Estimated Delivery: <strong>15–25 minutes</strong>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="confirm-actions">
+        <a href="menu.html" class="btn btn-primary">Order More 🍕</a>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Generate a random order ID and display it
+    const orderId = 'GDS-' + Date.now().toString().slice(-6);
+    document.getElementById('orderId').textContent = '#' + orderId;
+
+    // Retrieve last order info from sessionStorage if available
+    const lastOrder = sessionStorage.getItem('lastOrder');
+    if (lastOrder) {
+      const order = JSON.parse(lastOrder);
+      if (order.orderId) {
+        document.getElementById('orderId').textContent = '#' + order.orderId;
+      }
+    }
+  </script>
+</body>
+</html>

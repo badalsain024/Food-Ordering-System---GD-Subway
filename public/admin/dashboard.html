@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – GD Subway Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- ===== ADMIN SIDEBAR ===== -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/logo-dark.svg" alt="GD Subway" style="height:40px;width:auto" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="manage-food.html" class="sidebar-link">
+        <span>🍕</span> Manage Food
+      </a>
+      <a href="manage-orders.html" class="sidebar-link">
+        <span>📦</span> Manage Orders
+      </a>
+      <a href="../index.html" class="sidebar-link" target="_blank">
+        <span>🌐</span> View Website
+      </a>
+    </nav>
+
+    <button class="sidebar-logout" id="logoutBtn">
+      <span>🚪</span> Logout
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="admin-main">
+
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div>
+          <h2>Dashboard</h2>
+          <p>Welcome back, <span id="adminName">Admin</span>! 👋</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="admin-avatar" id="adminAvatar">A</div>
+      </div>
+    </div>
+
+    <!-- ===== STATS CARDS ===== -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fff0eb;color:var(--primary)">📦</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Orders</span>
+          <span class="stat-value" id="totalOrders">—</span>
+          <span class="stat-change positive">+12% this week</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f0fff4;color:#276749">💰</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Revenue</span>
+          <span class="stat-value" id="totalRevenue">—</span>
+          <span class="stat-change positive">+8% this week</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#ebf8ff;color:#2b6cb0">🍕</div>
+        <div class="stat-info">
+          <span class="stat-label">Menu Items</span>
+          <span class="stat-value" id="totalItems">—</span>
+          <span class="stat-change">Active items</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fffbeb;color:#b7791f">⏳</div>
+        <div class="stat-info">
+          <span class="stat-label">Pending Orders</span>
+          <span class="stat-value" id="pendingOrders">—</span>
+          <span class="stat-change warning">Needs attention</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHARTS ROW ===== -->
+    <div class="charts-row">
+
+      <!-- Revenue chart (line) -->
+      <div class="chart-card card">
+        <div class="chart-header">
+          <h3>Weekly Revenue</h3>
+          <span class="badge badge-success">This Week</span>
+        </div>
+        <canvas id="revenueChart" height="200"></canvas>
+      </div>
+
+      <!-- Orders by status (doughnut) -->
+      <div class="chart-card card">
+        <div class="chart-header">
+          <h3>Orders by Status</h3>
+          <span class="badge badge-primary">Live</span>
+        </div>
+        <canvas id="statusChart" height="200"></canvas>
+      </div>
+
+    </div>
+
+    <!-- ===== BOTTOM ROW ===== -->
+    <div class="bottom-row">
+
+      <!-- Recent Orders -->
+      <div class="recent-orders card">
+        <div class="section-header">
+          <h3>Recent Orders</h3>
+          <a href="manage-orders.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="recentOrdersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Popular Items -->
+      <div class="popular-items card">
+        <div class="section-header">
+          <h3>Popular Items</h3>
+          <a href="manage-food.html" class="btn btn-outline btn-sm">Manage</a>
+        </div>
+        <div id="popularList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // Initialize dashboard on load
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAdminAuth();
+      loadDashboard();
+      initCharts();
+      document.getElementById('topbarDate').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    });
+
+    // Load all dashboard data
+    async function loadDashboard() {
+      const admin = JSON.parse(localStorage.getItem('adminUser') || '{}');
+      document.getElementById('adminName').textContent = admin.name || 'Admin';
+      document.getElementById('adminAvatar').textContent = (admin.name || 'A')[0].toUpperCase();
+
+      // Fetch stats from API or use demo data
+      try {
+        const token = localStorage.getItem('adminToken');
+        const [statsRes, foodsRes, ordersRes] = await Promise.all([
+          fetch('/api/orders/stats', { headers: { Authorization: 'Bearer ' + token } }),
+          fetch('/api/foods'),
+          fetch('/api/orders', { headers: { Authorization: 'Bearer ' + token } })
+        ]);
+        const stats  = await statsRes.json();
+        const foods  = await foodsRes.json();
+        const orders = await ordersRes.json();
+
+        document.getElementById('totalOrders').textContent  = stats.totalOrders || 0;
+        document.getElementById('totalRevenue').textContent = '₹' + (stats.totalRevenue || 0).toLocaleString();
+        document.getElementById('totalItems').textContent   = foods.length || 0;
+
+        const pending = orders.filter(o => o.status === 'Pending').length;
+        document.getElementById('pendingOrders').textContent = pending;
+
+        renderRecentOrders(orders.slice(0, 6));
+      } catch {
+        // Demo data fallback
+        document.getElementById('totalOrders').textContent  = '128';
+        document.getElementById('totalRevenue').textContent = '₹24,560';
+        document.getElementById('totalItems').textContent   = '15';
+        document.getElementById('pendingOrders').textContent = '7';
+        renderRecentOrders(getDemoOrders());
+      }
+
+      renderPopularItems();
+    }
+
+    // Render recent orders table
+    function renderRecentOrders(orders) {
+      const tbody = document.getElementById('recentOrdersBody');
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">No orders yet</td></tr>';
+        return;
+      }
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>#${(o._id || o.id || '').toString().slice(-6).toUpperCase()}</strong></td>
+          <td>${o.userName || o.customer || 'Student'}</td>
+          <td><strong>₹${o.totalAmount || o.amount || 0}</strong></td>
+          <td><span class="status-badge status-${(o.status || 'Pending').toLowerCase().replace(/ /g,'-')}">${o.status || 'Pending'}</span></td>
+          <td>${formatTime(o.createdAt || o.time)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render popular items list
+    function renderPopularItems() {
+      const items = [
+        { name: 'Chicken Zinger', orders: 48, img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=80' },
+        { name: 'Margherita Pizza', orders: 42, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=80' },
+        { name: 'Cold Coffee', orders: 38, img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=80' },
+        { name: 'French Fries', orders: 35, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=80' },
+        { name: 'Club Sandwich', orders: 29, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=80' },
+        { name: 'Mango juice', orders: 49, img: 'https://unsplash.com/photos/two-glasses-of-orange-juice-on-a-plate-JWboftOg9FE' }
+      ];
+      document.getElementById('popularList').innerHTML = items.map((item, i) => `
+        <div class="popular-item">
+          <span class="pop-rank">${i + 1}</span>
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="pop-info">
+            <strong>${item.name}</strong>
+            <div class="pop-bar-wrap">
+              <div class="pop-bar" style="width:${(item.orders / 48) * 100}%"></div>
+            </div>
+          </div>
+          <span class="pop-orders">${item.orders} orders</span>
+        </div>
+      `).join('');
+    }
+
+    // Initialize Chart.js charts
+    function initCharts() {
+      // Revenue line chart
+      new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Revenue (₹)',
+            data: [2400, 3200, 2800, 4100, 3600, 5200, 4800],
+            borderColor: '#ff6b35',
+            backgroundColor: 'rgba(255,107,53,0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#ff6b35',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Status doughnut chart
+      new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Delivered', 'Preparing', 'Pending', 'Cancelled'],
+          datasets: [{
+            data: [68, 18, 9, 5],
+            backgroundColor: ['#48bb78', '#f6ad55', '#63b3ed', '#fc8181'],
+            borderWidth: 0,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: '65%',
+          plugins: {
+            legend: { position: 'bottom', labels: { padding: 16, font: { family: 'Poppins' } } }
+          }
+        }
+      });
+    }
+
+    // Demo orders for fallback
+    function getDemoOrders() {
+      return [
+        { id: 'abc123', userName: 'Arjun Sharma', totalAmount: 348, status: 'Delivered', createdAt: new Date() },
+        { id: 'def456', userName: 'Priya Patel',  totalAmount: 199, status: 'Preparing', createdAt: new Date() },
+        { id: 'ghi789', userName: 'Rahul Gupta',  totalAmount: 89,  status: 'Pending',   createdAt: new Date() },
+        { id: 'jkl012', userName: 'Sneha Singh',  totalAmount: 279, status: 'Delivered', createdAt: new Date() },
+        { id: 'mno345', userName: 'Vikram Rao',   totalAmount: 169, status: 'Pending',   createdAt: new Date() },
+      ];
+    }
+
+    function formatTime(date) {
+      if (!date) return 'Just now';
+      return new Date(date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+  </script>
+</body>
+</html>

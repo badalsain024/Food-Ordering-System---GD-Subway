@@ -1,0 +1,154 @@
+/* ============================================================
+   GD Subway - Menu Page Styles
+   ============================================================ */
+
+/* ---------- Page Header ---------- */
+.page-header {
+  background: var(--gradient-hero);
+  padding: 8rem 0 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: rgba(255,107,53,0.1);
+  border-radius: 50%;
+  top: -100px; right: -100px;
+}
+.page-header h1 { color: white; }
+.page-header p  { color: rgba(255,255,255,0.7); margin-top: 0.5rem; font-size: 1.05rem; }
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Menu Section ---------- */
+.menu-section { padding: 3rem 0 5rem; }
+
+/* ---------- Controls (Search + Sort) ---------- */
+.menu-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.8rem;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  background: white;
+  transition: var(--transition);
+  color: var(--text);
+}
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+  outline: none;
+}
+.search-clear {
+  position: absolute;
+  right: 1rem;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 50%;
+  width: 24px; height: 24px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.search-clear:hover { background: var(--danger); color: white; }
+
+.sort-box select {
+  padding: 0.85rem 1.2rem;
+  border-radius: 50px;
+  border: 2px solid var(--border);
+  background: white;
+  min-width: 180px;
+  cursor: pointer;
+}
+
+/* ---------- Category Tabs ---------- */
+.category-tabs {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  scrollbar-width: none;
+}
+.category-tabs::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  border: 2px solid var(--border);
+  background: white;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: var(--transition);
+  font-family: var(--font);
+}
+.cat-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cat-tab.active {
+  background: var(--gradient);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+}
+
+/* ---------- Results Info ---------- */
+.results-info {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- Food Grid ---------- */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .menu-controls { flex-direction: column; }
+  .sort-box select { width: 100%; }
+  .food-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .food-grid { grid-template-columns: 1fr; }
+}

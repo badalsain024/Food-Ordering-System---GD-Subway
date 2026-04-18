@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu – GD Subway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-logo">
+      <img src="assets/logo.svg" alt="GD Subway" />
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="GD Subway Logo" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" id="cartBtn">
+          🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <div id="authNav"></div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Our <span class="gradient-text">Menu</span></h1>
+      <p>Explore our wide range of freshly prepared meals</p>
+    </div>
+  </div>
+
+  <!-- ===== MENU SECTION ===== -->
+  <section class="menu-section">
+    <div class="container">
+
+      <!-- Search + Filter Bar -->
+      <div class="menu-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search for pizza, burger, drinks..."
+          />
+          <button class="search-clear hidden" id="searchClear">✕</button>
+        </div>
+        <div class="sort-box">
+          <select id="sortSelect" class="form-control">
+            <option value="">Sort By</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" data-cat="All">🍽️ All</button>
+        <button class="cat-tab" data-cat="Pizza">🍕 Pizza</button>
+        <button class="cat-tab" data-cat="Burger">🍔 Burger</button>
+        <button class="cat-tab" data-cat="Sandwich">🥪 Sandwich</button>
+        <button class="cat-tab" data-cat="Drinks">🥤 Drinks</button>
+        <button class="cat-tab" data-cat="Snacks">🍟 Snacks</button>
+        <button class="cat-tab" data-cat="Desserts">🍰 Desserts</button>
+      </div>
+
+      <!-- Results count -->
+      <div class="results-info" id="resultsInfo">
+        <span id="resultsCount">Loading...</span>
+      </div>
+
+      <!-- Food Grid -->
+      <div class="food-grid" id="menuGrid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🍽️</div>
+        <h3>No items found</h3>
+        <p>Try a different search or category</p>
+        <button class="btn btn-outline mt-2" onclick="resetFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="assets/logo-dark.svg" alt="GD Subway" />
+          </a>
+          <p>Your favourite college food ordering platform.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">🐦</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="menu.html?cat=Pizza">Pizza</a></li>
+            <li><a href="menu.html?cat=Burger">Burger</a></li>
+            <li><a href="menu.html?cat=Drinks">Drinks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="login.html#signup">Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 GD Subway. All rights reserved.</p>
+        <p>Made with ❤️ for GD Goenka University</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

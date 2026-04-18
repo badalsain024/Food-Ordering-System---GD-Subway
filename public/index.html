@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GD Subway – College Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-logo">
+      <img src="assets/logo.svg" alt="GD Subway" />
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.svg" alt="GD Subway Logo" />
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <!-- Admin panel link — visible in navbar for easy access -->
+        <li><a href="admin/login.html" style="color:var(--primary);font-weight:700">🛡️ Admin</a></li>
+      </ul>
+
+      <!-- Right side actions -->
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" id="cartBtn">
+          🛒 Cart
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <!-- Shows Login or user name depending on auth state -->
+        <div id="authNav"></div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-content container">
+      <div class="hero-text">
+        <div class="hero-tag">🎓 Made for College Life</div>
+        <h1>
+          Hungry? <br />
+          <span class="gradient-text">Order Fast,</span><br />
+          Eat Fresh!
+        </h1>
+        <p>
+          GD Subway brings your favourite campus meals right to your doorstep.
+          Hot, fresh, and always on time — because you deserve a great meal
+          between lectures.
+        </p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn-primary">
+            🍕 Explore Menu
+          </a>
+          <a href="#how-it-works" class="btn btn-outline">
+            How It Works
+          </a>
+        </div>
+        <!-- Quick stats -->
+        <div class="hero-stats">
+          <div class="stat"><span>500+</span><p>Menu Items</p></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span>2K+</span><p>Happy Students</p></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span>15 min</span><p>Avg Delivery</p></div>
+        </div>
+      </div>
+
+      <!-- Hero image with floating food cards -->
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+            alt="Delicious food"
+            class="hero-img"
+          />
+          <!-- Floating card 1 -->
+          <div class="float-card float-card-1">
+            <span>🍕</span>
+            <div>
+              <strong>Pizza Margherita</strong>
+              <p>Just ordered!</p>
+            </div>
+          </div>
+          <!-- Floating card 2 -->
+          <div class="float-card float-card-2">
+            <span>⭐</span>
+            <div>
+              <strong>4.9 Rating</strong>
+              <p>Top Rated</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative wave -->
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f7f8fc"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES STRIP ===== -->
+  <section class="categories-strip">
+    <div class="container">
+      <div class="cat-scroll">
+        <a href="menu.html?cat=Pizza"     class="cat-chip"><span>🍕</span> Pizza</a>
+        <a href="menu.html?cat=Burger"    class="cat-chip"><span>🍔</span> Burger</a>
+        <a href="menu.html?cat=Sandwich"  class="cat-chip"><span>🥪</span> Sandwich</a>
+        <a href="menu.html?cat=Drinks"    class="cat-chip"><span>🥤</span> Drinks</a>
+        <a href="menu.html?cat=Snacks"    class="cat-chip"><span>🍟</span> Snacks</a>
+        <a href="menu.html?cat=Desserts"  class="cat-chip"><span>🍰</span> Desserts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED MENU ===== -->
+  <section class="featured-section" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">🔥 Most Loved</div>
+        <h2>Featured Items</h2>
+        <p>Hand-picked favourites that students can't stop ordering</p>
+      </div>
+
+      <!-- Food grid — populated by JS -->
+      <div class="food-grid" id="featuredGrid">
+        <!-- Skeleton placeholders while loading -->
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <div class="text-center mt-3">
+        <a href="menu.html" class="btn btn-outline">View Full Menu →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">Simple Steps</div>
+        <h2>How It Works</h2>
+        <p>Order your favourite food in just 3 easy steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">🔍</div>
+          <div class="step-num">01</div>
+          <h3>Browse Menu</h3>
+          <p>Explore our wide variety of freshly prepared meals and snacks</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-icon">🛒</div>
+          <div class="step-num">02</div>
+          <h3>Add to Cart</h3>
+          <p>Select your items, customise quantity and review your order</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-icon">🚀</div>
+          <div class="step-num">03</div>
+          <h3>Fast Delivery</h3>
+          <p>Sit back and relax — your food arrives hot within minutes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600"
+            alt="About GD Subway"
+          />
+          <div class="about-badge">
+            <span>🏆</span>
+            <div><strong>Best Campus</strong><p>Food 2024</p></div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="tag">About Us</div>
+          <h2>Your Campus Kitchen, Reimagined</h2>
+          <p>
+            GD Subway was born out of a simple idea — college students deserve
+            great food without the hassle. We partner with the best campus
+            kitchens to bring you fresh, affordable, and delicious meals every
+            single day.
+          </p>
+          <ul class="about-list">
+            <li><span>✅</span> Fresh ingredients sourced daily</li>
+            <li><span>✅</span> Affordable prices for students</li>
+            <li><span>✅</span> Fast delivery across campus</li>
+            <li><span>✅</span> 100% hygienic preparation</li>
+          </ul>
+          <a href="menu.html" class="btn btn-primary mt-3">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">❤️ Student Love</div>
+        <h2>What Students Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Best food delivery on campus! The pizza is absolutely amazing and always arrives hot."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div><strong>Arjun Sharma</strong><span>CSE, 3rd Year</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Super fast delivery and the burgers are to die for. GD Subway is my go-to between classes!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">P</div>
+            <div><strong>Priya Patel</strong><span>ECE, 2nd Year</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Affordable prices and great variety. The cold coffee is my daily ritual now!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">R</div>
+            <div><strong>Rahul Gupta</strong><span>MBA, 1st Year</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">📬 Get In Touch</div>
+        <h2>Contact Us</h2>
+        <p>Have a question or feedback? We'd love to hear from you!</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>GD Subway GLA University, Mathura</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <p>hello@gdsubway.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon–Sat: 8 AM – 10 PM</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form card" id="contactForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea class="form-control" rows="4" placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Send Message 📨</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="assets/logo-dark.svg" alt="GD Subway" />
+          </a>
+          <p>Your favourite college food ordering platform. Fresh, fast, and always delicious.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">🐦</a>
+            <a href="#" class="social-link">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="menu.html?cat=Pizza">Pizza</a></li>
+            <li><a href="menu.html?cat=Burger">Burger</a></li>
+            <li><a href="menu.html?cat=Sandwich">Sandwich</a></li>
+            <li><a href="menu.html?cat=Drinks">Drinks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="login.html#signup">Sign Up</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+            <li><a href="admin/login.html">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 GD Subway. All rights reserved.</p>
+        <p>Made with ❤️ for GD Subway GLA University</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

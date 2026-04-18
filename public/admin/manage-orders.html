@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Orders – GD Subway Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/logo-dark.svg" alt="GD Subway" style="height:40px;width:auto" />
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span>📊</span> Dashboard</a>
+      <a href="manage-food.html" class="sidebar-link"><span>🍕</span> Manage Food</a>
+      <a href="manage-orders.html" class="sidebar-link active"><span>📦</span> Manage Orders</a>
+      <a href="../index.html" class="sidebar-link" target="_blank"><span>🌐</span> View Website</a>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span> Logout</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div>
+          <h2>Manage Orders</h2>
+          <p>View and update order statuses</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="loadOrders()">🔄 Refresh</button>
+        <div class="admin-avatar" id="adminAvatar">A</div>
+      </div>
+    </div>
+
+    <!-- Status Filter Tabs -->
+    <div class="orders-filters">
+      <button class="filter-tab active" data-status="All" onclick="filterOrders('All', this)">All Orders</button>
+      <button class="filter-tab" data-status="Pending"          onclick="filterOrders('Pending', this)">⏳ Pending</button>
+      <button class="filter-tab" data-status="Preparing"        onclick="filterOrders('Preparing', this)">👨‍🍳 Preparing</button>
+      <button class="filter-tab" data-status="Out for Delivery" onclick="filterOrders('Out for Delivery', this)">🛵 Out for Delivery</button>
+      <button class="filter-tab" data-status="Delivered"        onclick="filterOrders('Delivered', this)">✅ Delivered</button>
+      <button class="filter-tab" data-status="Cancelled"        onclick="filterOrders('Cancelled', this)">❌ Cancelled</button>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="orders-table-wrap">
+      <div class="orders-table-card card">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Order Detail Modal -->
+  <div class="modal-overlay" id="orderDetailModal">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-header">
+        <h3>Order Details</h3>
+        <button class="modal-close" onclick="closeOrderModal()">✕</button>
+      </div>
+      <div id="orderDetailContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    let allOrders = [];
+    let currentFilter = 'All';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAdminAuth();
+      loadOrders();
+      const admin = JSON.parse(localStorage.getItem('adminUser') || '{}');
+      document.getElementById('adminAvatar').textContent = (admin.name || 'A')[0].toUpperCase();
+    });
+
+    // Load orders from API or demo data
+    async function loadOrders() {
+      try {
+        const token = localStorage.getItem('adminToken');
+        const res = await fetch('/api/orders', { headers: { Authorization: 'Bearer ' + token } });
+        allOrders = await res.json();
+      } catch {
+        allOrders = getDemoOrders();
+      }
+      filterOrders(currentFilter);
+    }
+
+    // Filter orders by status
+    function filterOrders(status, btn) {
+      currentFilter = status;
+      // Update active tab
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const filtered = status === 'All' ? allOrders : allOrders.filter(o => o.status === status);
+      renderOrders(filtered);
+    }
+
+    // Render orders in table
+    function renderOrders(orders) {
+      const tbody = document.getElementById('ordersTableBody');
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--text-muted)">No orders found</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(order => {
+        const id = (order._id || order.id || '').toString().slice(-6).toUpperCase();
+        const itemCount = order.items ? order.items.length : (order.itemCount || 1);
+        return `
+          <tr>
+            <td><strong>#${id}</strong></td>
+            <td>
+              <div style="font-weight:600">${order.userName || order.customer || 'Student'}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted)">${order.userEmail || order.email || ''}</div>
+            </td>
+            <td>
+              <span style="font-size:0.85rem">${itemCount} item${itemCount > 1 ? 's' : ''}</span>
+            </td>
+            <td><strong>₹${order.totalAmount || order.amount || 0}</strong></td>
+            <td><span style="font-size:0.82rem">${order.paymentMethod || 'COD'}</span></td>
+            <td>
+              <select class="status-select" onchange="updateStatus('${order._id || order.id}', this.value)" style="border:1px solid var(--border);border-radius:50px;padding:0.3rem 0.6rem;font-size:0.78rem;font-family:var(--font);cursor:pointer;background:white">
+                <option ${order.status === 'Pending'          ? 'selected' : ''}>Pending</option>
+                <option ${order.status === 'Preparing'        ? 'selected' : ''}>Preparing</option>
+                <option ${order.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                <option ${order.status === 'Delivered'        ? 'selected' : ''}>Delivered</option>
+                <option ${order.status === 'Cancelled'        ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </td>
+            <td style="font-size:0.82rem;color:var(--text-muted)">${formatDate(order.createdAt || order.time)}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="viewOrderDetail('${order._id || order.id}')">View</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Update order status via API
+    async function updateStatus(orderId, newStatus) {
+      try {
+        const token = localStorage.getItem('adminToken');
+        const res = await fetch(`/api/orders/${orderId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+          showToast(`Order status updated to "${newStatus}"`, 'success');
+        }
+      } catch {
+        // Demo mode: update local array
+        const order = allOrders.find(o => (o._id || o.id) === orderId);
+        if (order) order.status = newStatus;
+        showToast(`Status updated to "${newStatus}" (demo)`, 'success');
+      }
+    }
+
+    // View order detail modal
+    function viewOrderDetail(orderId) {
+      const order = allOrders.find(o => (o._id || o.id) === orderId);
+      if (!order) return;
+
+      const id = (order._id || order.id || '').toString().slice(-6).toUpperCase();
+      const items = order.items || [];
+
+      document.getElementById('orderDetailContent').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted)">Order ID</p>
+            <strong>#${id}</strong>
+          </div>
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted)">Status</p>
+            <span class="status-badge status-${(order.status || 'Pending').toLowerCase().replace(/ /g,'-')}">${order.status || 'Pending'}</span>
+          </div>
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted)">Customer</p>
+            <strong>${order.userName || 'Student'}</strong>
+          </div>
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted)">Phone</p>
+            <strong>${order.phone || 'N/A'}</strong>
+          </div>
+          <div style="grid-column:1/-1">
+            <p style="font-size:0.78rem;color:var(--text-muted)">Delivery Address</p>
+            <strong>${order.address || 'Campus Hostel'}</strong>
+          </div>
+        </div>
+
+        ${items.length ? `
+          <h4 style="margin-bottom:0.75rem;color:var(--secondary)">Ordered Items</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem">
+            ${items.map(item => `
+              <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;background:var(--bg);border-radius:var(--radius-sm)">
+                ${item.image ? `<img src="${item.image}" style="width:40px;height:40px;border-radius:6px;object-fit:cover" />` : ''}
+                <span style="flex:1;font-size:0.88rem;font-weight:600">${item.name}</span>
+                <span style="font-size:0.82rem;color:var(--text-muted)">x${item.quantity}</span>
+                <span style="font-weight:700;color:var(--primary)">₹${item.price * item.quantity}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem">
+            <span>Payment Method</span>
+            <strong>${order.paymentMethod || 'Cash on Delivery'}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:1rem;font-weight:700">
+            <span>Total Amount</span>
+            <span style="color:var(--primary)">₹${order.totalAmount || 0}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('orderDetailModal').classList.add('open');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderDetailModal').classList.remove('open');
+    }
+
+    function formatDate(date) {
+      if (!date) return 'Just now';
+      return new Date(date).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Demo orders data
+    function getDemoOrders() {
+      const statuses = ['Pending', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'];
+      const names = ['Arjun Sharma', 'Priya Patel', 'Rahul Gupta', 'Sneha Singh', 'Vikram Rao', 'Ananya Joshi'];
+      return Array.from({ length: 12 }, (_, i) => ({
+        id: 'order' + (i + 1),
+        userName: names[i % names.length],
+        userEmail: names[i % names.length].toLowerCase().replace(' ', '.') + '@student.com',
+        totalAmount: [89, 199, 279, 348, 169, 139][i % 6],
+        paymentMethod: i % 2 === 0 ? 'Cash on Delivery' : 'UPI',
+        status: statuses[i % statuses.length],
+        address: 'Block ' + String.fromCharCode(65 + (i % 5)) + ', Room ' + (101 + i),
+        phone: '+91 9876' + String(543210 + i).slice(-6),
+        items: [
+          { name: 'Chicken Zinger', price: 169, quantity: 1, image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=80' }
+        ],
+        createdAt: new Date(Date.now() - i * 3600000)
+      }));
+    }
+  </script>
+</body>
+</html>
