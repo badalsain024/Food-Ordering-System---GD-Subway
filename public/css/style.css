@@ -6,7 +6,7 @@
 
 /* ---------- CSS Custom Properties (Design Tokens) ---------- */
 :root {
-  --primary: #ff6b35;
+  --primary: black;
   --primary-dark: #e85520;
   --primary-light: #ff8c5a;
   --secondary: #2d3748;
